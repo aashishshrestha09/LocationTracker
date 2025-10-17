@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             xmlns:viewmodels="clr-namespace:LocationTracker.ViewModels"
+             x:Class="LocationTracker.Views.MainPage"
+             Title="Location Tracker">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0">
+        
+        <!-- Header Section with Status Information -->
+        <Frame Grid.Row="0" 
+               BackgroundColor="{StaticResource PrimaryColor}" 
+               CornerRadius="0" 
+               Padding="15"
+               HasShadow="True">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="Location Tracker"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="{Binding StatusMessage}"
+                       FontSize="14"
+                       TextColor="White"
+                       Margin="0,5,0,0" />
+                
+                <Frame Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                       BackgroundColor="White"
+                       CornerRadius="20"
+                       Padding="15,5"
+                       HasShadow="False"
+                       VerticalOptions="Center">
+                    <StackLayout Orientation="Horizontal" Spacing="5">
+                        <Label Text="📍" FontSize="16" />
+                        <Label Text="{Binding LocationCount}" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+        </Frame>
+
+        <!-- Map Display Area -->
+        <maps:Map x:Name="MapControl"
+                  Grid.Row="1"
+                  IsShowingUser="True"
+                  MapType="Street">
+        </maps:Map>
+
+        <!-- Control Panel at Bottom -->
+        <Frame Grid.Row="2" 
+               BackgroundColor="White" 
+               CornerRadius="20,20,0,0" 
+               Padding="15"
+               HasShadow="True">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*">
+                
+                <!-- Primary Action Buttons -->
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="{Binding TrackingButtonText}"
+                        Command="{Binding ToggleTrackingCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        HeightRequest="50" />
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="Refresh Map"
+                        Command="{Binding RefreshHeatMapCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        HeightRequest="50" />
+
+                <!-- Secondary Action Buttons -->
+                <Button Grid.Row="1" Grid.Column="0"
+                        Text="Current Location"
+                        Command="{Binding GetCurrentLocationCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        HeightRequest="45" />
+
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="Clear Data"
+                        Command="{Binding ClearDataCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        HeightRequest="45" />
+            </Grid>
+        </Frame>
+    </Grid>
+
+</ContentPage>
